@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منى وحيد ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* إعدادات الصفحة */
+        body { 
+            margin: 0; 
+            background-color: #020617; 
+            color: #e2e8f0; 
+            font-family: 'Amiri', serif; 
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .ruqaa-font { font-family: 'Aref Ruqaa', serif !important; }
+        
+        /* نجوم الخلفية + كلمة "غالية" المضافة */
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;
+            background-color: #020617;
+            background-image: 
+                /* النجوم */
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)), 
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0));
+            background-size: 200px 200px;
+        }
+
+        /* كلمة "غالية" في الخلفية - بخط الرقعة */
+        .stars::after {
+            content: "غـــالــــيــــة";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-10deg);
+            font-family: 'Aref Ruqaa', serif; 
+            font-size: 10vw; 
+            color: rgba(255, 255, 255, 0.03); 
+            user-select: none;
+            pointer-events: none;
+            animation: pulse-text 10s infinite ease-in-out;
+        }
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.03; transform: translate(-50%, -50%) rotate(-10deg) scale(1); }
+            50% { opacity: 0.05; transform: translate(-50%, -50%) rotate(-10deg) scale(1.02); }
+        }
+
+        /* الكروت */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.9); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            border-radius: 1.5rem; 
+            padding: 1.5rem; 
+            width: 90%; 
+            max-width: 500px; 
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* القلب الياقوتي */
+        .ruby-heart { 
+            width: 120px; height: 120px; margin: 0 auto 10px;
+            filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.6)); 
+            animation: beat 3s infinite ease-in-out; 
+        }
+        .ruby-heart.gentle {
+            animation: gentle-glow 4s infinite ease-in-out; 
+            filter: drop-shadow(0 0 15px rgba(34, 197, 94, 0.8)); 
+        }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes gentle-glow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.02); opacity: 0.9; } }
+
+        /* النصوص */
+        .golden-text {
+            background: linear-gradient(to bottom, #fcd34d, #b45309); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            font-weight: bold;
+        }
+        
+        /* الأزرار */
+        .primary-button {
+            width: 100%; padding: 16px; border-radius: 12px; margin-top: 20px; cursor: pointer; border: none; font-size: 1.2rem;
+            font-family: 'Aref Ruqaa', serif; 
+            font-weight: 700;
+            background: linear-gradient(to right, #b91c1c, #ef4444); 
+            color: white;
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4); 
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-shadow: 0 0 3px #000;
+        }
+        .primary-button:active { transform: scale(0.98); }
+        .green-button { 
+            background: linear-gradient(to right, #16a34a, #22c55e); 
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4); 
+            color: white; 
+            text-shadow: 0 0 8px #000, 0 0 5px #000; 
+        }
+        
+        /* تصميم أرقام العداد (كرييتف) */
+        .timer-unit {
+            background-color: #0f172a; padding: 8px; border-radius: 8px; border: 1px solid #334155;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3); font-family: 'Amiri', serif; 
+        }
+        .timer-number { font-size: 1.5rem; font-weight: 700; }
+        .timer-green .timer-number {
+            color: #4ade80; text-shadow: 0 0 10px #22c55e, 0 0 20px #15803d; 
+            animation: pulse-green 2s infinite alternate;
+        }
+        .timer-red .timer-number {
+            color: #f87171; text-shadow: 0 0 8px #dc2626;
+        }
+
+        /* التحكم في الصفحات - الإخفاء الصارم في CSS */
+        .screen { 
+            width: 100%; 
+            flex-direction: column; 
+            align-items: center; 
+            padding-top: 80px; padding-bottom: 40px; 
+            animation: fadeIn 0.5s ease-out;
+            display: none !important; /* الإخفاء الصارم هنا */
+        }
+        .screen.active {
+            display: flex !important; /* العرض الصارم هنا */
+        }
+        
+        /* تصميم أخطاء الاعتراف */
+        .fault-item {
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(30, 41, 59, 0.5); 
+            padding: 15px; margin-bottom: 12px; 
+            border-radius: 10px; cursor: pointer; 
+            border-right: 4px solid #f87171; 
+            transition: all 0.3s;
+        }
+        .fault-item.admitted {
+            border-right: 4px solid #22c55e; 
+            background: rgba(16, 185, 129, 0.1);
+        }
+        .admitted-icon {
+            font-size: 1.5rem; color: #22c55e; text-shadow: 0 0 5px #15803d; opacity: 0; transition: opacity 0.4s;
+        }
+        .admitted .admitted-icon { opacity: 1; }
+
+        /* تأثير التشتت والأسهم المتحركة */
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
+        .attention-text-wrapper {
+            display: inline-block; position: relative; animation: shake 0.5s infinite; margin: 0 10px; padding: 5px 0;
+        }
+        .arrow-indicator {
+            position: absolute; width: 0; height: 0; border-style: solid;
+            filter: drop-shadow(0 0 5px #ef4444); animation: flash-arrow 1s infinite alternate;
+        }
+        .arrow-left-real { left: -20px; top: 10px; border-width: 10px 15px 10px 0; border-color: transparent #fca5a5 transparent transparent; }
+        .arrow-right-real { right: -20px; top: 10px; border-width: 10px 0 10px 15px; border-color: transparent transparent transparent #fca5a5; }
+        
+        /* تأثير التوهج للنص الديني */
+        .prayer-text {
+            background: linear-gradient(to right, #a78bfa, #e879f9);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-size: 1.8rem; margin-top: 15px; filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.5));
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="fixed top-0 left-0 w-full p-4 flex justify-center items-center z-50" style="background: rgba(2, 6, 23, 0.95); border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl animate-pulse">🌕</span>
+            <span class="ruqaa-font text-xl text-yellow-100">منى وحيد</span>
+        </div>
+    </div>
+
+    <div id="screen-0" class="screen">
+        <div class="mb-4">
+            <svg class="ruby-heart" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="30%" cy="30%" r="80%"><stop offset="0%" stop-color="#ff99aa"/><stop offset="40%" stop-color="#ff0033"/><stop offset="100%" stop-color="#660000"/></radialGradient></defs><path d="M50 90 C 20 70 5 50 5 35 C 5 20 20 10 35 10 C 45 10 50 20 50 20 C 50 20 55 10 65 10 C 80 10 95 20 95 35 C 95 50 80 70 50 90 Z" fill="url(#g)" stroke="#4a0404" /></svg>
+        </div>
+        <h1 class="text-5xl golden-text mb-6 ruqaa-font text-center">منى وحيد</h1>
+        <div class="glass-card text-center">
+            <p class="mb-4 text-gray-400">عشان الحكاية تبدأ.. لازم القلب يفتح</p>
+            <input type="tel" id="pass" placeholder="تاريخ ميلادك (يوم/شهر/سنة)" class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-center text-white text-xl mb-2 focus:outline-none focus:border-red-500">
+            <p id="err" class="text-red-400 text-sm hidden font-bold mb-2">تؤ تؤ.. التاريخ غلط 🌑</p>
+            <button class="primary-button ruqaa-font" onclick="checkPass()">🔑 فتح قلبي</button>
+        </div>
+    </div>
+
+    <div id="screen-1" class="screen">
+        <h2 class="text-3xl golden-text mb-4 ruqaa-font text-center">الصدمة</h2>
+        <div class="glass-card" style="border-right: 4px solid #dc2626;">
+            <p class="text-lg leading-loose text-justify text-gray-200">
+                كنت بتغدى أنا وأمي، وبالصدفة بقلب في الواتس لقيت <strong>"مجدي"</strong> منزل صورة ليه مع بنت وعامل قلب. قولت لأمي: "شوفي مجدي ومسخرته".
+                <br><br>
+                أمي بصت وقالت "مين دي؟". كلمت مجدي قالي: <span class="text-yellow-400 font-bold">"دي منى بنت آمال"</span>.
+                <br><br>
+                أنا اتسمرت مكاني.. قولت لأمي، حلفت 100 يمين وقالت: <span class="text-red-400">"والله العظيم استحالة تكون هي.. منى بنت الطبلاوي متعملش كدة"</span>.
+                <br><br>
+                من كتر الصدمة دخلت سألت مجدي تاني وأكدلي إنها أنتي. جيت أكلمك وأنا دمي محروق، لقيتك بتردي بكل برود وتقولي:
+            </p>
+            <div class="mt-4 bg-red-900/40 p-4 rounded-xl text-center border border-red-500/50">
+                <p class="text-2xl text-red-200 ruqaa-font">"ده خالي.. وإيه يعني؟"</p>
+            </div>
+            <button class="primary-button ruqaa-font" onclick="next(2)" style="background: #334155;">الرد ده عمل فيا إيه؟ 👇</button>
+        </div>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <h2 class="text-3xl golden-text mb-4 ruqaa-font text-center">حساب الوقت</h2>
+        <div class="glass-card text-center border border-red-500/30">
+            
+            <div class="border-b border-gray-600 pb-4 mb-4">
+                <p class="mb-2 text-red-300 font-bold">
+                    🚫 وقت ضاع في الخصام
+                    <br>
+                    <span class="text-xs text-gray-400 font-normal">(من 30 أغسطس لـ 1 ديسمبر)</span>
+                </p>
+                <div class="grid grid-cols-4 gap-2 text-white opacity-90">
+                    <div class="timer-unit timer-red"><div id="d_lost" class="timer-number">0</div><div class="text-[10px]">يوم</div></div>
+                    <div class="timer-unit timer-red"><div id="h_lost" class="timer-number">0</div><div class="text-[10px]">ساعة</div></div>
+                    <div class="timer-unit timer-red"><div id="m_lost" class="timer-number">0</div><div class="text-[10px]">دقيقة</div></div>
+                    <div class="timer-unit timer-red"><div class="timer-number">--</div><div class="text-[10px]">ثانية</div></div>
+                </div>
+            </div>
+
+            <div>
+                <p class="mb-2 text-green-300 font-bold animate-pulse">
+                    ✅ عمرنا الجديد ابتدى
+                    <br>
+                    <span class="text-xs text-gray-400 font-normal">(من 1 ديسمبر ومكملين سوا..)</span>
+                </p>
+                <div class="grid grid-cols-4 gap-2 text-white">
+                    <div class="timer-unit timer-green"><div id="d_new" class="timer-number">0</div><div class="text-[10px]">يوم</div></div>
+                    <div class="timer-unit timer-green"><div id="h_new" class="timer-number">0</div><div class="text-[10px]">ساعة</div></div>
+                    <div class="timer-unit timer-green"><div id="m_new" class="timer-number">0</div><div class="text-[10px]">دقيقة</div></div>
+                    <div class="timer-unit timer-green"><div id="s_new" class="timer-number animate-pulse">0</div><div class="text-[10px]">ثانية</div></div>
+                </div>
+            </div>
+
+            <button class="primary-button ruqaa-font" onclick="next(3)" style="background: #334155; margin-top: 25px;">ليه أنا زعلان؟ 👇</button>
+        </div>
+    </div>
+
+    <div id="screen-3" class="screen">
+        <h2 class="text-3xl golden-text mb-4 ruqaa-font text-center">دفاع المحب</h2>
+        <div class="glass-card" style="border-right: 4px solid #2563eb;">
+            <h3 class="text-xl text-blue-400 font-bold mb-3">🛡️ ردي على "إيه يعني":</h3>
+            <p class="text-lg leading-loose text-justify text-gray-200">
+                يا منى.. أنا عارف إنه خالك. بس تخيلي الموقف ده عليا:
+                <br><br>
+                لو أنا اتصورت مع أختي <strong>"منار"</strong> ونزلتها حالة.. مين هيشوفها؟
+                <br>
+                <span class="block my-2 text-center bg-slate-800 p-2 rounded text-gray-400 text-sm border border-slate-600">
+                    (منعم مندوب دومتي - مشرف كولا - إسماعيل بيبسي...)
+                </span>
+                دول كلهم <strong>أغراب</strong>. عارفين شكلي، فهيفضلوا يعملوا <span class="text-red-500 font-bold text-xl">ZOOM</span> على اللي معايا (أختي) ويحققوا في ملامحها.
+            </p>
+            <p class="mt-4 text-yellow-200 font-bold border-t border-white/10 pt-2 text-center">
+                أنا كده أكون عملت "فتنة" لأختي وعرضتها لعيون الناس.. والضرر كله عليها هي مش عليا أنا.
+            </p>
+            <button class="primary-button ruqaa-font secondary-button" onclick="next(4)">التالي 👈</button>
+        </div>
+    </div>
+
+    <div id="screen-4" class="screen">
+        <h2 class="text-3xl golden-text mb-4 ruqaa-font text-center">عتاب الأصول</h2>
+        <div class="glass-card" style="border-right: 4px solid #dc2626;">
+            
+            <h3 class="text-xl text-red-400 font-bold mb-4 text-center">😔 غلطتي في حق نفسك:</h3>
+            <ul class="text-gray-200 text-right space-y-3">
+                <li class="bg-slate-900/50 p-3 rounded border-r-2 border-red-500">
+                    <strong class="text-red-400 block text-lg">1. رخصتي الغالي:</strong> 
+                    أنتي غلطتي لما خليتي صورتك "مشاع" في سوق الواتس. الجوهرة بتتشال مش بتتعرض.
+                </li>
+                <li class="bg-slate-900/50 p-3 rounded border-r-2 border-red-500">
+                    <strong class="text-red-400 block text-lg">2. أصول البيوت:</strong> 
+                    مينفعش بنت محترمة تتصور وتنزل صورها كدة. للبيوت حرمة وللصور خصوصية.
+                </li>
+                <li class="bg-slate-900/50 p-3 rounded border-r-2 border-red-500">
+                    <strong class="text-red-400 block text-lg">3. الرد الصادم:</strong> 
+                    كلمة "وإيه يعني" وجعتني أكتر من الصورة. حسستيني إن خوفي عليكي ولا حاجة.
+                </li>
+            </ul>
+
+            <div class="mt-8 bg-green-900/30 p-4 rounded-xl border border-green-500/50 text-center">
+                <p class="text-lg text-green-300 font-bold ruqaa-font">
+                    <span class="text-xl block mb-2">الحمد لله..</span>
+                    أنا مبسوط إنك فهمتي وعرفتِ إن ده كان غلط، دي خطوة بتدل على إنك غالية وبتخافي على نفسك.
+                </p>
+            </div>
+            <button class="primary-button ruqaa-font" onclick="next(5)">نصفي القلوب؟ ⚖️</button>
+        </div>
+    </div>
+
+    <div id="screen-5" class="screen">
+        <h2 class="text-3xl golden-text mb-4 ruqaa-font text-center">تصفية القلوب ⚖️</h2>
+        
+        <div class="glass-card mb-4" style="border-right: 4px solid #16a34a; padding: 15px;">
+            <h3 class="text-green-400 font-bold mb-2">أخطائي أنا (مصطفى):</h3>
+            <ul class="text-gray-300 text-sm space-y-1 text-right" style="list-style: none;">
+                <li>✅ اتعصبت وصوتي علي.</li>
+                <li>✅ كلمتك بأسلوب مش حلو.</li>
+                <li>✅ زعلت ست البنات.</li>
+            </ul>
+            <p class="text-green-500 text-xs mt-2 font-bold text-left">تم الاعتراف</p>
+        </div>
+
+        <div class="glass-card" style="border-right: 4px solid #dc2626;">
+            <h3 class="text-red-400 font-bold mb-3 text-center">أخطائك أنتي (يا منى):</h3>
+            
+            <div class="fault-item" data-fault="1" onclick="toggleAdmit(1)">
+                <span class="text-gray-200 text-lg font-bold">الرد البارد "إيه يعني"</span>
+                <span class="admitted-icon">✅</span>
+            </div>
+            <div class="fault-item" data-fault="2" onclick="toggleAdmit(2)">
+                <span class="text-gray-200 text-lg font-bold">الفتنة (عيون الناس)</span>
+                <span class="admitted-icon">✅</span>
+            </div>
+            <div class="fault-item" data-fault="3" onclick="toggleAdmit(3)">
+                <span class="text-gray-200 text-lg font-bold">موقف والدتي (استغرابها)</span>
+                <span class="admitted-icon">✅</span>
+            </div>
+            
+            <button id="btnAdmit" class="primary-button ruqaa-font" onclick="next(6)" disabled>لازم تعترفي الأول ⭐</button>
+        </div>
+    </div>
+
+    <div id="screen-6" class="screen">
+        <svg class="ruby-heart" viewBox="0 0 100 100"><defs><radialGradient id="g2" cx="30%" cy="30%" r="80%"><stop offset="0%" stop-color="#ff99aa"/><stop offset="40%" stop-color="#ff0033"/><stop offset="100%" stop-color="#660000"/></radialGradient></defs><path d="M50 90 C 20 70 5 50 5 35 C 5 20 20 10 35 10 C 45 10 50 20 50 20 C 50 20 55 10 65 10 C 80 10 95 20 95 35 C 95 50 80 70 50 90 Z" fill="url(#g2)" stroke="#4a0404" /></svg>
+        <div class="glass-card text-center" style="border: 1px solid #ef4444;">
+            <h1 class="text-4xl golden-text mb-4 ruqaa-font">نهاية الخصومة</h1>
+            <p class="text-xl text-gray-200 font-bold leading-relaxed">
+                بما إنك شوفتي غلاوتك.. واعترفتي بغلطك..
+                <br>
+                <span class="text-red-400 block mt-4 text-3xl ruqaa-font">أنا مسامحك يا جوهرتي</span>
+            </p>
+            <p class="text-sm text-gray-400 mt-4 italic border-t border-white/10 pt-3">
+                "الغلاوة مابتخلصش.. والقلب عمره ما ينسى"
+            </p>
+            <button class="primary-button ruqaa-font secondary-button" onclick="next(7)">✍️ عهد جديد</button>
+        </div>
+    </div>
+
+    <div id="screen-7" class="screen">
+        <svg class="ruby-heart gentle" viewBox="0 0 100 100"><defs><radialGradient id="g3" cx="30%" cy="30%" r="80%"><stop offset="0%" stop-color="#86efac"/><stop offset="40%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/></radialGradient></defs><path d="M50 90 C 20 70 5 50 5 35 C 5 20 20 10 35 10 C 45 10 50 20 50 20 C 50 20 55 10 65 10 C 80 10 95 20 95 35 C 95 50 80 70 50 90 Z" fill="url(#g3)" stroke="#166534" /></svg>
+        <div class="glass-card text-center" style="border: 1px solid #22c55e;">
+            <h1 class="text-4xl text-green-400 mb-4 ruqaa-font">صفحة جديدة 🕊️</h1>
+            <p class="text-xl text-gray-200 font-bold leading-relaxed">
+                الصلح خير.. والوعد إننا نبني الجاي على أساس متين.
+                <br>
+                <span class="text-green-300 block mt-4 text-2xl ruqaa-font">أنتي روحي وعمري اللي جاي كله</span>
+            </p>
+            <p class="text-sm text-gray-500 mt-4 italic">
+                (البنت اللى كل ما أشوفها أقول.. دي رزقي أنا)
+            </p>
+            <button class="primary-button ruqaa-font green-button" onclick="next(8)">✨ رسالة المستقبل</button>
+        </div>
+    </div>
+
+    <div id="screen-8" class="screen">
+        
+        <div class="glass-card text-center academic-message">
+            <div class="floating-icon icon-1">🧬</div>
+            <div class="floating-icon icon-2">⚛️</div>
+            <div class="floating-icon icon-3">🔬</div>
+            <div class="floating-icon icon-4">📚</div>
+
+            <h1 class="text-5xl text-yellow-300 mb-6 ruqaa-font relative z-10">ركزي هنا يا غالية! 💡</h1>
+            <div class="academic-highlight" style="font-family: 'Amiri', serif;">
+                <p class="text-xl text-white font-bold leading-loose mb-4">
+                    يا منى، عايزك تركزي كويس أوي في السنة دي.
+                    <br>
+                    أنا حاسس إنك ماسكة التليفون كتير... هو لسه بدري، بس لازم تلحقي تلمي المنهج.
+                </p>
+                
+                <div class="bg-red-900/50 border border-red-500 p-4 rounded-xl my-4 relative z-10">
+                    <p class="text-2xl text-red-300 font-extrabold ruqaa-font mb-2">
+                        **تنبيه ثالثة ثانوي:**
+                    </p>
+                    <p class="text-lg text-red-100">
+                        المنهج بقى أوسع وأصعب، وأنتي **علمي علوم**، يعني محتاجة مجهود مضاعف.
+                    </p>
+                </div>
+                
+                <p class="text-lg text-blue-200 mt-2 font-bold leading-relaxed relative z-10">
+                    خايف عليكي من المصاريف ومن تشتيت الدنيا..
+                    <br>
+                    <span class="attention-text-wrapper">
+                        <span class="arrow-indicator arrow-left-real"></span>
+                        خايف أكون أنا السبب في تشتيتك.
+                        <span class="arrow-indicator arrow-right-real"></span>
+                    </span>
+                </p>
+
+                <p class="prayer-text ruqaa-font relative z-10">
+                    "إن شاء الله ربنا هيكرمك.. وتطلعي مجبورة الخاطر"
+                </p>
+            </div>
+            
+            <div class="mt-8 bg-green-900/40 p-3 rounded-xl border border-green-500/50 text-green-300 font-bold text-xl ruqaa-font relative z-10">
+                مستقبلك أمانة... وأنا جنبك وسندك ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة التنقل بين الشاشات
+        function next(id) {
+            // إخفاء جميع الشاشات
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            
+            // عرض الشاشة المطلوبة
+            const nextScreen = document.getElementById('screen-' + id);
+            nextScreen.classList.add('active');
+            
+            window.scrollTo(0,0);
+            
+            if(id === 2) startTimers();
+        }
+
+        // دالة فحص كلمة المرور
+        function checkPass() {
+            var val = document.getElementById('pass').value.replace(/[^0-9]/g, '');
+            if (val === '12102008' || val === '20081012') next(1);
+            else document.getElementById('err').classList.remove('hidden');
+        }
+
+        // حالة الاعترافات
+        const admittedFaults = { 1: false, 2: false, 3: false };
+
+        function toggleAdmit(faultId) {
+            const faultElement = document.querySelector(`.fault-item[data-fault="${faultId}"]`);
+            
+            // تبديل الحالة
+            admittedFaults[faultId] = !admittedFaults[faultId];
+
+            if (admittedFaults[faultId]) {
+                faultElement.classList.add('admitted');
+            } else {
+                faultElement.classList.remove('admitted');
+            }
+
+            checkAllAdmitted();
+        }
+
+        // دالة فحص جميع خانات الاعتراف
+        function checkAllAdmitted() {
+            const btn = document.getElementById('btnAdmit');
+            const allAdmitted = Object.values(admittedFaults).every(status => status === true);
+            
+            if (allAdmitted) {
+                btn.removeAttribute('disabled');
+                btn.innerText = "صافي يا لبن ❤️ (إنهاء الخصومة)";
+                btn.classList.add('green-button');
+            } else {
+                btn.setAttribute('disabled', 'true');
+                btn.innerText = "لازم تعترفي الأول ⭐";
+                btn.classList.remove('green-button');
+            }
+        }
+
+        // إدارة العدادات
+        function startTimers() {
+            // 1. العداد الثابت (الوقت الضائع: 30 اغسطس - 1 ديسمبر)
+            // الفترة الثابتة: 93 يوم 
+            document.getElementById('d_lost').innerText = 93; 
+            document.getElementById('h_lost').innerText = 0;
+            document.getElementById('m_lost').innerText = 0;
+
+            // 2. العداد الحي (الوقت الجديد: من 1 ديسمبر لحد الآن)
+            const startDate = new Date("2025-12-01T00:00:00");
+            
+            if(window.timerInterval) clearInterval(window.timerInterval);
+
+            window.timerInterval = setInterval(function() {
+                const now = new Date();
+                const diff = now - startDate;
+
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                    const minutes = Math.floor((diff / 1000 / 60) % 60);
+                    const seconds = Math.floor((diff / 1000) % 60);
+
+                    document.getElementById('d_new').innerText = days;
+                    document.getElementById('h_new').innerText = hours;
+                    document.getElementById('m_new').innerText = minutes;
+                    document.getElementById('s_new').innerText = seconds;
+                }
+            }, 1000);
+        }
+
+        // عند تحميل الصفحة، تأكد من أن الشاشة الأولى فقط هي المرئية
+        window.onload = function() {
+            // عرض الشاشة الأولى
+            const firstScreen = document.getElementById('screen-0');
+            firstScreen.classList.add('active');
+        };
+    </script>
+</body>
+</html>
+```eof
